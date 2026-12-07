@@ -1,0 +1,90 @@
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(/fonts/Barlow_500Medium.ttf); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(/fonts/Barlow_600SemiBold.ttf); }
+@font-face { font-family: Barlow; font-weight: 800; font-display: swap; src: url(/fonts/Barlow_800ExtraBold.ttf); }
+
+/* Colours come from Patch Me Through's Bakelite theme, and Night shift in dark mode. */
+:root {
+  color-scheme: light dark;
+  --text: #2d1c18;
+  --text-2: #69534b;
+  --bg: #ede7e5;
+  --card: #f8f5f3;
+  --line: #d3c8c4;
+  --link: #9c4204;
+  --panel: #2d1c18;
+  --panel-text: #fff3ea;
+  --panel-text-2: #d8bfb2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f3f4f8;
+    --text-2: #a4a8b7;
+    --bg: #101115;
+    --card: #1e2027;
+    --line: #2c2f39;
+    --link: #f0a08f;
+    --panel: #1e2027;
+    --panel-text: #ffffff;
+    --panel-text-2: #b6bac8;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 1.125rem/1.6 Barlow, system-ui, sans-serif;
+}
+.wrap { width: 100%; max-width: 44rem; margin-inline: auto; padding-inline: 1.5rem; }
+main { flex: 1; padding-bottom: 4rem; }
+h1, h2, h3 { font-weight: 800; line-height: 1.15; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2.25rem, 8vw, 3.5rem); letter-spacing: -0.02em; }
+h2 { margin: 3rem 0 0.5rem; font-size: 1.5rem; }
+p, ul { margin: 0.5rem 0 1rem; }
+li { margin-bottom: 0.4rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.quiet { color: var(--text-2); }
+
+.site { padding-block: 1rem; }
+.site a, footer a { display: inline-flex; align-items: center; min-height: 3rem; }
+.site a { gap: 0.6rem; color: var(--text); font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+/* The owl's roof is dark, so it always sits on a light badge. */
+.owl { background: #fff3ea; border-radius: 22%; padding: 4px; }
+.intro { padding-block: 2rem 1rem; }
+.intro .owl { display: block; margin-bottom: 1.5rem; }
+
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+}
+.app:hover { border-color: var(--text-2); }
+.app img { border-radius: 22%; }
+.app span { flex: 1 1 14rem; }
+.app strong { display: block; font-weight: 800; font-size: 1.375rem; }
+
+.panel { background: var(--panel); color: var(--panel-text); padding-block: 1rem 2.5rem; }
+.panel svg { display: block; width: 100%; max-width: 30rem; margin: 0 auto 1rem; }
+.panel p { color: var(--panel-text-2); font-size: 1.25rem; }
+.badge {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 26px;
+  background: #f07a22;
+  color: #24130d;
+  font-weight: 600;
+}
+footer { border-top: 1px solid var(--line); padding-block: 1rem; }
+footer .wrap { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
