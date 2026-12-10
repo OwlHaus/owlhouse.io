@@ -78,7 +78,7 @@ page('index.html', {
 
 page('patch-me-through/index.html', {
   title: 'Patch Me Through',
-  description: 'Gentle nudges to text the people you care about. No account, ads or tracking.',
+  description: 'Gentle nudges to text people you care about. No account. No ads. No tracking.',
   body: `
 <div class="panel"><div class="wrap">
 ${switchboard()}
